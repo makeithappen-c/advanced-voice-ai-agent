@@ -1,0 +1,45 @@
+# ============================
+# PYTHON BACKEND
+# ============================
+
+# Byte-compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+ai/
+env/
+.ai/
+
+# Python packaging
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Logs
+*.log
+
+# Database (if SQLite)
+*.sqlite3
+
+# Pytest/coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment variables
+.env
+.env.*
+*.env
+
+# Flask/Django specific
+instance/
+*.pid
+
+# OS
+.DS_Store

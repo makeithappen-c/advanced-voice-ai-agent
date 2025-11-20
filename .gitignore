@@ -1,0 +1,16 @@
+# ============================
+# GLOBAL IGNORE
+# ============================
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Editor settings
+.vscode/
+.idea/
+.history/
+
+# Global env files
+*.env
+*.env.*
