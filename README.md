@@ -1,71 +1,85 @@
+<div align="center">
+
 # 🎙️ Advanced Voice AI Agent
 
-![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white)
+### *Talk. Think. Act. — An intelligent voice-powered AI agent that listens, reasons, and responds in real time.*
+
+<br/>
+
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![Deepgram](https://img.shields.io/badge/Deepgram-STT-13EF93?style=for-the-badge)
-![OpenAI](https://img.shields.io/badge/OpenAI-GPT--4o-412991?style=for-the-badge&logo=openai&logoColor=white)
-![Cartesia](https://img.shields.io/badge/Cartesia-TTS-7C3AED?style=for-the-badge)
-![SSE](https://img.shields.io/badge/SSE-Streaming-FF6F00?style=for-the-badge)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![OpenAI](https://img.shields.io/badge/OpenAI-412991?style=for-the-badge&logo=openai&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
 
-> A real-time, low-latency **Voice AI Agent** that listens, thinks, and speaks — combining **Deepgram** speech-to-text, **OpenAI GPT-4o** reasoning, and **Cartesia / Deepgram** text-to-speech into a single streaming pipeline served over **Server-Sent Events**.
+<br/>
 
----
+> A **production-grade, full-stack AI agent** that accepts real-time voice input, routes requests through a multi-agent orchestration layer, persists memory in SQLite, and responds with synthesized voice — all through a modern React interface.
 
-## 🎯 Why This Project
+<br/>
 
-Most "AI assistants" trade voice for typing. But the next wave of AI products — phone agents, voice copilots, accessibility tools, and customer-support automation — depends on **voice as a first-class interface**.
+[🚀 Live Demo](#-demo) · [⚙️ Installation](#️-getting-started) · [🧠 Architecture](#-architecture) · [📁 Project Structure](#-project-structure) · [🤝 Contributing](#-contributing)
 
-Building one that actually feels natural is hard:
-
-- ⏱️ **Latency budget is brutal** — humans expect a response within ~800ms, or the conversation breaks
-- 🔄 **Three streaming systems must agree** — STT, LLM, and TTS each introduce their own latency and need to chain together without buffering
-- 🎙️ **Audio handling is unforgiving** — chunking, silence detection, and turn-taking all need to "just work"
-
-This project tackles those challenges head-on — building a voice agent that's not just functional, but **fast enough to feel alive**.
+</div>
 
 ---
 
-## ✨ Key Features
+## ✨ Why This Project?
 
-- 🎤 **Streaming speech-to-text** with Deepgram — transcription as the user speaks
-- 🧠 **GPT-4o reasoning** with conversation context
-- 🔊 **Low-latency text-to-speech** via Cartesia / Deepgram for natural voice output
-- 📡 **Server-Sent Events** for real-time, browser-friendly streaming
-- ⚡ **Async FastAPI backend** — non-blocking pipeline for minimum latency
-- 🌐 **Browser-based UI** — no app install, works in any modern browser
-- 🔌 **Modular provider design** — swap STT/LLM/TTS providers without touching pipeline logic
+Most voice assistants are simple Q&A bots. This project goes further — it's a **fully autonomous AI agent** that can:
+
+- 🧠 **Reason across multi-step tasks** using a layered agent system
+- 🗃️ **Remember context** across conversation turns using SQLite persistence
+- 🎤 **Accept voice input** and respond naturally in synthesized speech
+- 🔌 **Execute real actions** — not just answer questions
+
+This was built to demonstrate how modern AI systems can be deeply integrated into a real-time, interactive interface with both intelligence and memory.
 
 ---
 
-## 🏗️ Architecture
+## 🎬 Demo
+
+> 🚧 *Add a screen recording or GIF walkthrough here*
 
 ```
-   ┌──────────────────┐                   ┌──────────────────┐
-   │  Browser (User)  │                   │  Browser (User)  │
-   │   🎤 Microphone  │                   │   🔊 Speaker     │
-   └────────┬─────────┘                   └─────────▲────────┘
-            │ audio chunks                          │ SSE: audio + events
-            │ (HTTP POST)                           │
-            ▼                                       │
-   ┌────────────────────────────────────────────────┴────────┐
-   │                FastAPI Backend (async)                  │
-   │                                                         │
-   │   Audio In ──▶ Deepgram STT (streaming)                 │
-   │                       │                                 │
-   │                       ▼                                 │
-   │                 OpenAI GPT-4o                           │
-   │                  (streaming)                            │
-   │                       │                                 │
-   │                       ▼                                 │
-   │              Cartesia / Deepgram TTS                    │
-   │                  (streaming)                            │
-   │                       │                                 │
-   │                       ▼                                 │
-   │           SSE stream ──────────────────────────────▶    │
-   └─────────────────────────────────────────────────────────┘
+User speaks → Voice captured in browser → FastAPI processes → Agent reasons →
+Tool selected → Response generated → Voice synthesized → Played back to user
 ```
 
-The pipeline is fully streaming end-to-end — TTS audio starts playing **before** the LLM has finished generating, dramatically reducing perceived latency.
+---
+
+## 🧠 Architecture
+
+```
+┌──────────────────────────────────────────────────────────────────┐
+│                        React Frontend (Vite)                      │
+│                                                                  │
+│   🎤 Voice Capture  ──►  App.jsx  ──►  UI Components            │
+│                              │                                   │
+│                         HTTP / WebSocket                         │
+└──────────────────────────────┬───────────────────────────────────┘
+                               │
+┌──────────────────────────────▼───────────────────────────────────┐
+│                        FastAPI Backend                            │
+│                                                                  │
+│  server.py  ──►  api.py  ──►  agent.py  ──►  agents.py          │
+│                                  │                               │
+│                            prompts.py                            │
+│                                  │                               │
+│                           db_driver.py                           │
+│                                  │                               │
+│                         auto_db.sqlite  (Persistent Memory)      │
+└──────────────────────────────────────────────────────────────────┘
+```
+
+**Flow breakdown:**
+1. 🎤 **Browser** captures user voice and sends audio to FastAPI
+2. 🔀 **`api.py`** receives the request and dispatches to the agent layer
+3. 🤖 **`agent.py` + `agents.py`** orchestrate which agent handles the task
+4. 📝 **`prompts.py`** provides structured system prompts per agent type
+5. 💾 **`db_driver.py`** reads/writes memory to `auto_db.sqlite`
+6. 🔊 **Response** is synthesized and returned to the frontend
 
 ---
 
@@ -73,174 +87,187 @@ The pipeline is fully streaming end-to-end — TTS audio starts playing **before
 
 | Layer | Technology | Purpose |
 |---|---|---|
-| **Backend** | FastAPI + Uvicorn | Async API server with SSE support |
-| **STT** | Deepgram | Real-time streaming speech-to-text |
-| **LLM** | OpenAI GPT-4o | Conversational reasoning |
-| **TTS** | Cartesia / Deepgram | Streaming text-to-speech |
-| **Streaming** | Server-Sent Events (SSE) | Real-time browser ← server delivery |
-| **Frontend** | HTML / CSS / Vanilla JavaScript | Browser audio capture + SSE client |
-| **Audio Capture** | Web Audio API + `MediaRecorder` | Mic input from browser |
+| 🎨 Frontend | React + Vite + JSX | Voice UI & real-time rendering |
+| ⚡ Backend | Python + FastAPI | API server & request routing |
+| 🤖 AI Layer | OpenAI API | LLM reasoning + voice synthesis |
+| 🗃️ Memory | SQLite | Persistent conversation context |
+| 🌐 Communication | WebSocket + REST | Real-time audio data transfer |
+| 🎨 Styling | CSS Modules | Component-scoped styles |
 
 ---
 
 ## 📁 Project Structure
 
 ```
-Advance-Voice-AI-Agent/
-├── backend/
-│   ├── main.py              # FastAPI app + SSE endpoint
-│   ├── stt.py               # Deepgram streaming STT client
-│   ├── llm.py               # OpenAI GPT-4o client + prompt management
-│   ├── tts.py               # Cartesia / Deepgram TTS client
-│   ├── pipeline.py          # End-to-end async voice pipeline
-│   └── requirements.txt
-├── frontend/
-│   ├── index.html           # Main UI
-│   ├── app.js               # Mic capture + SSE EventSource client
-│   └── styles.css           # Styling
-├── .gitignore
-└── README.md
+advanced-voice-ai-agent/
+│
+├── 📂 backend/
+│   ├── 🤖 agent.py          # Core single-agent logic & decision making
+│   ├── 🧠 agents.py         # Multi-agent orchestration & routing
+│   ├── 🌐 api.py            # FastAPI route definitions & handlers
+│   ├── 🚀 server.py         # Server entry point & WebSocket setup
+│   ├── 📝 prompts.py        # System prompts & agent templates
+│   ├── 💾 db_driver.py      # SQLite interface & query helpers
+│   ├── 🗃️ auto_db.sqlite    # Persistent memory store
+│   └── 📋 requirements.txt  # Python dependencies
+│
+└── 📂 frontend/
+    ├── 📂 src/
+    │   ├── 📂 components/   # Reusable React UI components
+    │   ├── 🎯 App.jsx        # Root component & state management
+    │   ├── 🎨 App.css        # Global component styles
+    │   ├── 🎨 index.css      # Base styles & CSS variables
+    │   └── 🚀 main.jsx       # React entry point
+    ├── 📄 index.html         # HTML shell
+    ├── ⚙️ vite.config.js     # Vite build configuration
+    └── 📦 package.json       # Node.js dependencies
 ```
-
-> File names are illustrative — adjust to match your actual structure.
 
 ---
 
-## ⚡ Quickstart
+## 🚀 Getting Started
 
 ### Prerequisites
 
-- Python 3.11+
-- Modern browser (Chrome, Edge, or Firefox)
-- API keys for **Deepgram**, **OpenAI**, and **Cartesia** (or Deepgram TTS)
+Make sure you have the following installed:
 
-### 1. Clone & Setup Backend
+- ✅ Python **3.10+**
+- ✅ Node.js **18+**
+- ✅ An **OpenAI API key** — [Get one here](https://platform.openai.com/api-keys)
+
+---
+
+### 1️⃣ Clone the Repository
 
 ```bash
-git clone https://github.com/makeithappen-c/Advance-Voice-AI-Agent.git
-cd Advance-Voice-AI-Agent/backend
+git clone https://github.com/makeithappen-c/advanced-voice-ai-agent.git
+cd advanced-voice-ai-agent
+```
 
-# Create virtual environment
-python -m venv venv
-source venv/bin/activate          # macOS / Linux
-# venv\Scripts\activate           # Windows
+---
 
+### 2️⃣ Backend Setup
+
+```bash
+# Navigate to backend
+cd backend
+
+# Install Python dependencies
 pip install -r requirements.txt
+
+# Set your OpenAI API key
+export OPENAI_API_KEY=your_api_key_here   # Linux/Mac
+# OR
+set OPENAI_API_KEY=your_api_key_here      # Windows
+
+# Start the server
+python server.py
 ```
 
-### 2. Configure Environment Variables
+> ✅ Backend will run on `http://localhost:8000`
 
-Create a `.env` file in `backend/`:
+---
 
-```env
-OPENAI_API_KEY=sk-...
-DEEPGRAM_API_KEY=...
-CARTESIA_API_KEY=...
-```
-
-### 3. Start the Backend
+### 3️⃣ Frontend Setup
 
 ```bash
-uvicorn main:app --reload --port 8000
-```
-
-You should see:
-
-```
-INFO: Uvicorn running on http://0.0.0.0:8000
-INFO: Application startup complete.
-```
-
-### 4. Serve the Frontend
-
-In a second terminal:
-
-```bash
+# Open a new terminal and navigate to frontend
 cd frontend
-python -m http.server 3000
+
+# Install Node dependencies
+npm install
+
+# Start the development server
+npm run dev
 ```
 
-### 5. Open the App
-
-Navigate to **http://localhost:3000** → grant microphone permission → start talking.
+> ✅ Frontend will be live at `http://localhost:5173`
 
 ---
 
-## 🧠 How It Works
+## 🔑 Key Features
 
-### The Streaming Pipeline
+| Feature | Description |
+|---|---|
+| 🎤 **Real-time Voice Input** | Browser-based microphone capture — no extra software needed |
+| 🤖 **Multi-Agent Orchestration** | Specialized agents handle different types of tasks intelligently |
+| 🧠 **Persistent Memory** | SQLite stores and retrieves conversation context across sessions |
+| 🔊 **Voice Synthesis** | Natural language responses converted back to speech |
+| ⚡ **FastAPI Backend** | High-performance async backend with WebSocket support |
+| ⚛️ **Modern React UI** | Component-based UI built with Vite for fast development |
+| 📝 **Prompt Engineering** | Structured system prompts per agent for optimal LLM responses |
+| 🔌 **Modular Design** | Clean separation of concerns — easy to extend and maintain |
 
+---
+
+## 🗺️ Roadmap
+
+- [x] Core voice input/output pipeline
+- [x] Multi-agent routing layer
+- [x] SQLite memory persistence
+- [x] React frontend with real-time updates
+- [ ] 🔐 User authentication & session management
+- [ ] ☁️ Cloud deployment (Render + Vercel)
+- [ ] 🎭 Multiple voice personas
+- [ ] 📊 Conversation history dashboard
+- [ ] 🔌 Plugin system for custom tools
+- [ ] 📱 Mobile-responsive UI
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! Here's how to get started:
+
+```bash
+# Fork the repository on GitHub
+# Clone your fork
+git clone https://github.com/YOUR_USERNAME/advanced-voice-ai-agent.git
+
+# Create a feature branch
+git checkout -b feature/your-feature-name
+
+# Make your changes and commit
+git commit -m "Add: your feature description"
+
+# Push and open a Pull Request
+git push origin feature/your-feature-name
 ```
-1. User speaks ──────▶ Browser captures mic chunks via MediaRecorder
-2. Browser sends ────▶ Audio POSTed to /converse endpoint
-3. Backend streams ──▶ Audio → Deepgram (streaming STT)
-4. Transcript ───────▶ Streamed to GPT-4o
-5. GPT-4o tokens ────▶ Streamed in real-time to Cartesia / Deepgram TTS
-6. TTS audio ────────▶ Streamed back to browser via SSE
-7. Browser plays ────▶ Audio plays as it arrives — no waiting for full response
-```
 
-### Why SSE Instead of WebSocket
-
-Server-Sent Events are perfect for this use case:
-
-- ✅ **Unidirectional streaming** (server → client) is exactly what TTS audio output needs
-- ✅ **HTTP-friendly** — works through proxies, firewalls, and load balancers without special config
-- ✅ **Built-in reconnection** via the browser's native `EventSource` API
-- ✅ **Simpler than WebSockets** — no handshake protocol to debug
-
-The browser sends audio via standard HTTP POST and receives the streamed response over SSE.
-
-### Key Latency Optimizations
-
-- **Streaming everywhere** — no blocking on full STT, LLM, or TTS completion
-- **Pipelined execution** — TTS starts synthesizing as soon as the first LLM tokens arrive
-- **Conversation context** — message history kept compact to avoid bloated LLM prompts
+Please make sure your code is clean, documented, and tested before submitting a PR.
 
 ---
 
-## 🔑 API Keys Required
+## ⚠️ Common Issues
 
-| Service | Where to get | Notes |
-|---|---|---|
-| OpenAI | [platform.openai.com](https://platform.openai.com/api-keys) | Pay-as-you-go, ~$0.01-0.05 per conversation turn |
-| Deepgram | [deepgram.com](https://deepgram.com/) | Free tier with $200 credit |
-| Cartesia | [cartesia.ai](https://cartesia.ai/) | Free tier available |
-
----
-
-## 📊 What I Learned
-
-- Designing **low-latency async pipelines** in Python with `asyncio` and FastAPI
-- Working with **Deepgram's streaming STT** API and handling partial transcripts
-- Streaming token-by-token from **OpenAI** and piping straight into TTS without buffering
-- Building **SSE endpoints in FastAPI** with `sse-starlette` for real-time browser delivery
-- Managing **audio buffers and chunking** in the browser without dropping frames
-- **Latency budgeting** — measuring and trimming time-to-first-audio at every stage
-- Debugging real-world streaming issues — buffering, chunk boundaries, dropped events
+| Problem | Fix |
+|---|---|
+| `OPENAI_API_KEY` not found | Ensure the env variable is exported in the same terminal session |
+| Port 8000 already in use | Kill the process or change the port in `server.py` |
+| Microphone not detected | Allow microphone access in your browser settings |
+| SQLite error on startup | Delete `auto_db.sqlite` — it will be recreated automatically |
 
 ---
 
-## 🔮 Future Enhancements
+## 📄 License
 
-- [ ] Add **WebRTC** for sub-300ms round-trip latency
-- [ ] Implement **interruption handling** — cancel TTS playback when user starts speaking
-- [ ] Support **multiple voices/personas** with switchable system prompts
-- [ ] Add **wake word detection** for hands-free activation
-- [ ] Add **tool calling** — let the agent search the web, query databases, etc.
-- [ ] Persist conversations with **long-term memory** (vector DB)
-- [ ] Deploy to **AWS / GCP** with auto-scaling
-- [ ] Add **observability** — track latency, token usage, and error rates per stage
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+
+You're free to use, modify, and distribute this project. Attribution is appreciated! 🙌
 
 ---
 
-## 👨‍💻 Author
+<div align="center">
 
-**Jibran Siraj Nakhwa**
-🎓 MS @ Rutgers University
-📧 nakhwa.jibrann@gmail.com
-🔗 [LinkedIn](https://www.linkedin.com/in/your-linkedin) • [GitHub](https://github.com/makeithappen-c)
+## 👨‍💻 Built by Me
 
----
+*Passionate about building intelligent systems that feel human.*
 
-⭐ If this project sparked an idea or helped you, please give it a star!
+[![GitHub](https://img.shields.io/badge/GitHub-makeithappen-c-181717?style=for-the-badge&logo=github)](https://github.com/makeithappen-c)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://linkedin.com/in/YOUR_LINKEDIN_HERE)
+
+<br/>
+
+⭐ **If this project helped you, please give it a star!** ⭐
+
+</div>
