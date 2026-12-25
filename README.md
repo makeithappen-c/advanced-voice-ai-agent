@@ -263,11 +263,6 @@ You're free to use, modify, and distribute this project. Attribution is apprecia
 
 *Passionate about building intelligent systems that feel human.*
 
-[![GitHub](https://img.shields.io/badge/GitHub-makeithappen-c-181717?style=for-the-badge&logo=github)](https://github.com/makeithappen-c)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://linkedin.com/in/YOUR_LINKEDIN_HERE)
-
-<br/>
-
 ⭐ **If this project helped you, please give it a star!** ⭐
 
 </div>
